@@ -135,6 +135,19 @@ BUSCO image through emulation. It does not by itself indicate a BUSCO failure.
 The warning is intentionally left visible so users can tell that the run is not
 native arm64.
 
+If Docker fails before BUSCO starts on an Apple Silicon Mac, first make sure
+Docker is not using a stale or unauthorized `ghcr.io` login, then force Docker
+to use the amd64 image:
+
+```sh
+docker logout ghcr.io
+DOCKER_DEFAULT_PLATFORM=linux/amd64 TAFFISH_CONTAINER_BACKEND=docker taf-busco busco -h
+```
+
+Docker is the recommended TAFFISH backend for this amd64-on-Apple-Silicon
+compatibility path. Native arm64 support would require a separately validated
+arm64 BUSCO image.
+
 The image includes BUSCO and representative dependencies used by common BUSCO
 modes:
 
