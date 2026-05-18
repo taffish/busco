@@ -1,4 +1,4 @@
-taf-busco 6.0.0-r1
+taf-busco 6.0.0-r2
 
 TAFFISH wrapper for BUSCO, the Benchmarking Universal Single-Copy Ortholog tool
 for assessing genome, transcriptome, and protein-set completeness.
@@ -61,13 +61,12 @@ Notes:
     appropriate for the input organism and mode.
   - The upstream BUSCO image is currently amd64-only. This TAFFISH release
     does not claim native arm64 support.
-  - On Apple Silicon Macs, Docker may warn that the requested image platform
-    linux/amd64 does not match the host platform linux/arm64/v8. This warning
-    is expected when Docker runs the official BUSCO image through emulation.
-    It is informational unless BUSCO itself exits with an error.
+  - Docker and Podman runs embed --platform linux/amd64 in src/main.taf, so
+    arm64 hosts can use amd64 emulation without setting a global platform
+    variable. This is emulation, not native arm64 support.
 
 Container:
-  image: ghcr.io/taffish/busco:6.0.0-r1
+  image: ghcr.io/taffish/busco:6.0.0-r2
   supported backends: apptainer, podman, docker
   supported platforms: linux/amd64
 

@@ -20,7 +20,7 @@ taf install busco
 Install the exact release:
 
 ```sh
-taf install busco 6.0.0-r1
+taf install busco 6.0.0-r2
 ```
 
 For local testing before the app is published to the public index:
@@ -102,9 +102,9 @@ taf-busco busco -i genome.fa -m genome -l bacteria_odb12 -o busco_out
 ```text
 name: busco
 command: taf-busco
-version: 6.0.0-r1
+version: 6.0.0-r2
 kind: tool
-image: ghcr.io/taffish/busco:6.0.0-r1
+image: ghcr.io/taffish/busco:6.0.0-r2
 ```
 
 ## Container
@@ -121,32 +121,24 @@ release therefore declares:
 build_platforms: linux/amd64
 ```
 
-Apple Silicon or other arm64 hosts may run the image through Docker emulation,
-but this release does not claim native arm64 support.
-
-On Apple Silicon Macs, Docker may print a platform warning similar to:
-
-```text
-WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8)
-```
-
-This warning is expected when the local Docker backend runs the official amd64
-BUSCO image through emulation. It does not by itself indicate a BUSCO failure.
-The warning is intentionally left visible so users can tell that the run is not
-native arm64.
+For Docker and Podman, `src/main.taf` declares `--platform linux/amd64`, so
+Apple Silicon or other arm64 hosts can use the official amd64 BUSCO image
+through normal Docker/Podman emulation without setting a global platform
+variable for every run. This is not native arm64 support.
 
 If Docker fails before BUSCO starts on an Apple Silicon Mac, first make sure
-Docker is not using a stale or unauthorized `ghcr.io` login, then force Docker
-to use the amd64 image:
+Docker is not using a stale or unauthorized `ghcr.io` login, then run the
+normal Docker-backed command:
 
 ```sh
 docker logout ghcr.io
-DOCKER_DEFAULT_PLATFORM=linux/amd64 TAFFISH_CONTAINER_BACKEND=docker taf-busco busco -h
+TAFFISH_CONTAINER_BACKEND=docker taf-busco busco -h
 ```
 
-Docker is the recommended TAFFISH backend for this amd64-on-Apple-Silicon
+Docker or Podman is the recommended TAFFISH backend for this amd64-on-arm64
 compatibility path. Native arm64 support would require a separately validated
-arm64 BUSCO image.
+arm64 BUSCO image. Apptainer compatibility depends on the host and site
+configuration.
 
 The image includes BUSCO and representative dependencies used by common BUSCO
 modes:
@@ -203,14 +195,15 @@ taf check
 taf compile -- --version
 taf publish --release --dry-run
 docker build --check -f docker/Dockerfile .
-docker build --platform linux/amd64 -t ghcr.io/taffish/busco:6.0.0-r1 -f docker/Dockerfile .
-docker run --rm --platform linux/amd64 ghcr.io/taffish/busco:6.0.0-r1 taf-busco-entrypoint --version
-docker run --rm --platform linux/amd64 ghcr.io/taffish/busco:6.0.0-r1 busco --help
+docker build --platform linux/amd64 -t ghcr.io/taffish/busco:6.0.0-r2 -f docker/Dockerfile .
+docker run --rm --platform linux/amd64 ghcr.io/taffish/busco:6.0.0-r2 taf-busco-entrypoint --version
+docker run --rm --platform linux/amd64 ghcr.io/taffish/busco:6.0.0-r2 busco --help
 ```
 
-When testing on Apple Silicon with TAFFISH-generated commands, Docker may emit
-the amd64-on-arm64 platform warning described above. Treat it as informational
-unless BUSCO itself exits with an error.
+When testing on Apple Silicon with TAFFISH-generated commands, Docker should
+receive an explicit `--platform linux/amd64` argument from the app wrapper.
+Treat any remaining platform message as informational unless BUSCO itself exits
+with an error.
 
 The repository wrapper files are licensed under Apache-2.0. Upstream BUSCO,
 the official BUSCO container, lineage datasets, and bundled third-party tools
