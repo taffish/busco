@@ -4,8 +4,8 @@ TAFFISH wrapper for [BUSCO](https://busco.ezlab.org/), the Benchmarking
 Universal Single-Copy Ortholog tool for assessing genome, transcriptome, and
 protein-set completeness.
 
-This repository packages upstream BUSCO 6.0.0 as a TAFFISH tool app. It uses
-the official BUSCO Docker image `ezlabgva/busco:v6.0.0_cv1` as the base image
+This repository packages upstream BUSCO 6.1.0 as a TAFFISH tool app. It uses
+the official BUSCO Docker image `ezlabgva/busco:v6.1.0_cv2` as the base image
 and exposes BUSCO through the versioned `taf-busco` command.
 
 ## Installation
@@ -20,7 +20,7 @@ taf install busco
 Install the exact release:
 
 ```sh
-taf install busco 6.0.0-r2
+taf install busco 6.1.0-r1
 ```
 
 For local testing before the app is published to the public index:
@@ -75,6 +75,7 @@ taf-busco \
   -l ./lineages/bacteria_odb12 \
   --offline \
   --download_path ./lineages \
+  --datasets_version odb12.2 \
   -o genome_busco
 ```
 
@@ -102,15 +103,18 @@ taf-busco busco -i genome.fa -m genome -l bacteria_odb12 -o busco_out
 ```text
 name: busco
 command: taf-busco
-version: 6.0.0-r2
+version: 6.1.0-r1
 kind: tool
-image: ghcr.io/taffish/busco:6.0.0-r2
+image: ghcr.io/taffish/busco:6.1.0-r1
+upstream: BUSCO 6.1.0
+upstream image: docker.io/ezlabgva/busco:v6.1.0_cv2
+runtime version: BUSCO 6.1.0
 ```
 
 ## Container
 
 The container image is built from `docker/Dockerfile`. It starts from the
-official BUSCO image `docker.io/ezlabgva/busco:v6.0.0_cv1`, adds a small
+official BUSCO image `docker.io/ezlabgva/busco:v6.1.0_cv2`, adds a small
 `taf-busco-entrypoint` dispatcher, and keeps the upstream BUSCO runtime
 environment intact.
 
@@ -163,9 +167,9 @@ exist: busco, taf-busco-entrypoint, python3, hmmsearch, tblastn
 exist: makeblastdb, augustus, prodigal, metaeuk, miniprot
 exist: stats.sh, run_sepp.py, wget
 test:  taf-busco-entrypoint displays the BUSCO command summary
-test:  busco --version reports BUSCO 6.0.0
+test:  busco --version reports BUSCO 6.1.0
 test:  busco --help reports the BUSCO command-line usage
-test:  BUSCO help exposes auto-lineage, offline, and plot options
+test:  BUSCO help exposes auto-lineage, odb12.2 dataset, offline, and plot options
 test:  representative dependency version/help commands are available
 ```
 
@@ -173,6 +177,10 @@ The smoke check intentionally does not run a full BUSCO analysis because
 lineage datasets may require network downloads and real BUSCO runs can be
 slow. Functional BUSCO validation should be run with a chosen lineage dataset
 and input file appropriate for the user's organism and mode.
+
+BUSCO 6.1.0 defaults to odb12.2 datasets while retaining compatibility with
+legacy odb12 and odb10 datasets. Use `--datasets_version` or a local lineage
+path when you need to pin dataset family explicitly.
 
 ## Upstream
 
@@ -195,9 +203,9 @@ taf check
 taf compile -- --version
 taf publish --release --dry-run
 docker build --check -f docker/Dockerfile .
-docker build --platform linux/amd64 -t ghcr.io/taffish/busco:6.0.0-r2 -f docker/Dockerfile .
-docker run --rm --platform linux/amd64 ghcr.io/taffish/busco:6.0.0-r2 taf-busco-entrypoint --version
-docker run --rm --platform linux/amd64 ghcr.io/taffish/busco:6.0.0-r2 busco --help
+docker build --platform linux/amd64 -t ghcr.io/taffish/busco:6.1.0-r1 -f docker/Dockerfile .
+docker run --rm --platform linux/amd64 ghcr.io/taffish/busco:6.1.0-r1 taf-busco-entrypoint --version
+docker run --rm --platform linux/amd64 ghcr.io/taffish/busco:6.1.0-r1 busco --help
 ```
 
 When testing on Apple Silicon with TAFFISH-generated commands, Docker should

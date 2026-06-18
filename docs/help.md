@@ -1,4 +1,4 @@
-taf-busco 6.0.0-r2
+taf-busco 6.1.0-r1
 
 TAFFISH wrapper for BUSCO, the Benchmarking Universal Single-Copy Ortholog tool
 for assessing genome, transcriptome, and protein-set completeness.
@@ -45,6 +45,7 @@ Common BUSCO options:
   --out_path PATH               Output parent directory
   -c, --cpu N                   Number of threads
   --auto-lineage                Automatically select a lineage dataset
+  --datasets_version VERSION    Dataset version, e.g. odb10, odb12, odb12.2
   --offline                     Do not download files at runtime
   --download_path PATH          Local path for lineage dataset downloads
   --list-datasets               List available BUSCO datasets
@@ -57,6 +58,8 @@ Notes:
     ordinary runs can be written as "taf-busco -i genome.fa -m genome ...".
   - BUSCO lineage datasets are downloaded at runtime unless you provide a
     local dataset path and use BUSCO's offline options.
+  - BUSCO 6.1.0 defaults to odb12.2 datasets while retaining compatibility
+    with legacy odb12 and odb10 datasets.
   - Full BUSCO analyses can be slow and should be run with a lineage dataset
     appropriate for the input organism and mode.
   - The upstream BUSCO image is currently amd64-only. This TAFFISH release
@@ -66,7 +69,7 @@ Notes:
     variable. This is emulation, not native arm64 support.
 
 Container:
-  image: ghcr.io/taffish/busco:6.0.0-r2
+  image: ghcr.io/taffish/busco:6.1.0-r1
   supported backends: apptainer, podman, docker
   supported platforms: linux/amd64
 
@@ -75,4 +78,4 @@ Upstream:
   homepage: https://busco.ezlab.org/
   docs:     https://busco.ezlab.org/busco_userguide.html
   source:   https://gitlab.com/ezlab/busco
-  docker:   docker.io/ezlabgva/busco:v6.0.0_cv1
+  docker:   docker.io/ezlabgva/busco:v6.1.0_cv2

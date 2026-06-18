@@ -1,2 +1,0 @@
-<taf-app:container:ghcr.io/taffish/busco:6.0.0-r1>
-taf-busco-entrypoint ::*ARGV*::

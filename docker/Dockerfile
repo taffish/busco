@@ -1,5 +1,5 @@
 ARG BUSCO_BASE_PLATFORM=linux/amd64
-FROM --platform=${BUSCO_BASE_PLATFORM} docker.io/ezlabgva/busco:v6.0.0_cv1
+FROM --platform=${BUSCO_BASE_PLATFORM} docker.io/ezlabgva/busco:v6.1.0_cv2
 
 ENV DEBIAN_FRONTEND=noninteractive
 
