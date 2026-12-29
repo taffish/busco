@@ -1,33 +1,33 @@
-# taf-busco
+# BUSCO
 
-TAFFISH wrapper for [BUSCO](https://busco.ezlab.org/), the Benchmarking
-Universal Single-Copy Ortholog tool for assessing genome, transcriptome, and
-protein-set completeness.
+BUSCO estimates the completeness of genomes, transcriptomes and protein sets using conserved single-copy orthologs.
 
-This repository packages upstream BUSCO 6.1.0 as a TAFFISH tool app. It uses
-the official BUSCO Docker image `ezlabgva/busco:v6.1.0_cv2` as the base image
-and exposes BUSCO through the versioned `taf-busco` command.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `busco` · `6.1.0-r1` · [Upstream](https://busco.ezlab.org/) · [TAFFISH Hub](https://taffish.github.io/en/apps/busco/6.1.0-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`.
 
 ```sh
 taf update
-taf install busco
-```
-
-Install the exact release:
-
-```sh
 taf install busco 6.1.0-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Use `transcriptome.fa` and a fresh `transcriptome_busco` run name. BUSCO may need network access to obtain the `eukaryota_odb12` lineage.
 
 ```sh
-taf install --from .
+taf-busco-v6.1.0-r1 -i transcriptome.fa -m transcriptome -l eukaryota_odb12 -o transcriptome_busco
 ```
+
+Look for the completeness summary in the `transcriptome_busco/` run directory.
 
 ## Usage
 
@@ -98,7 +98,61 @@ Explicit command mode is also supported:
 taf-busco busco -i genome.fa -m genome -l bacteria_odb12 -o busco_out
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-busco-v6.1.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/busco/6.1.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+BUSCO accepts a FASTA file or a directory of inputs. Lineage data can come from a local directory or a runtime download. The run name identifies the output directory under the selected parent path.
+
+## Technical Details
+
+Release: [v6.1.0-r1](https://github.com/taffish/busco/tree/v6.1.0-r1) · [Package manifest](https://github.com/taffish/busco/blob/fd56e40b744eb9d1a19715cc89cf43e5f65fe0fb/taffish.toml) · Image: `ghcr.io/taffish/busco:6.1.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [BUSCO](https://busco.ezlab.org/), the Benchmarking
+Universal Single-Copy Ortholog tool for assessing genome, transcriptome, and
+protein-set completeness.
+
+This repository packages upstream BUSCO 6.1.0 as a TAFFISH tool app. It uses
+the official BUSCO Docker image `ezlabgva/busco:v6.1.0_cv2` as the base image
+and exposes BUSCO through the versioned `taf-busco` command.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install busco
+```
+
+Install the exact release:
+
+```sh
+taf install busco 6.1.0-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: busco
@@ -111,7 +165,10 @@ upstream image: docker.io/ezlabgva/busco:v6.1.0_cv2
 runtime version: BUSCO 6.1.0
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from the
 official BUSCO image `docker.io/ezlabgva/busco:v6.1.0_cv2`, adds a small
@@ -182,19 +239,10 @@ BUSCO 6.1.0 defaults to odb12.2 datasets while retaining compatibility with
 legacy odb12 and odb10 datasets. Use `--datasets_version` or a local lineage
 path when you need to pin dataset family explicitly.
 
-## Upstream
+</details>
 
-- Project: BUSCO
-- Homepage: <https://busco.ezlab.org/>
-- Documentation: <https://busco.ezlab.org/busco_userguide.html>
-- Source: <https://gitlab.com/ezlab/busco>
-- Container source reference: <https://gitlab.com/ezlab/busco_biocontainer>
-- Docker image: <https://hub.docker.com/r/ezlabgva/busco>
-- Upstream software license: MIT
-- BUSCO datasets license: CC-BY-ND-4.0
-- Citation: Tegenfeldt et al. 2025, doi:10.1093/nar/gkae987, PMID:39535043
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -213,6 +261,32 @@ receive an explicit `--platform linux/amd64` argument from the app wrapper.
 Treat any remaining platform message as informational unless BUSCO itself exits
 with an error.
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
+
+- Project: BUSCO
+- Homepage: <https://busco.ezlab.org/>
+- Documentation: <https://busco.ezlab.org/busco_userguide.html>
+- Source: <https://gitlab.com/ezlab/busco>
+- Container source reference: <https://gitlab.com/ezlab/busco_biocontainer>
+- Docker image: <https://hub.docker.com/r/ezlabgva/busco>
+- Upstream software license: MIT
+- BUSCO datasets license: CC-BY-ND-4.0
+- Citation: Tegenfeldt et al. 2025, doi:10.1093/nar/gkae987, PMID:39535043
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. Upstream BUSCO,
 the official BUSCO container, lineage datasets, and bundled third-party tools
 are distributed under their own upstream terms.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
