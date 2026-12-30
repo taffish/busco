@@ -8,6 +8,10 @@ BUSCO estimates the completeness of genomes, transcriptomes and protein sets usi
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+BUSCO 6.1.0 uses `busco` to assess the completeness of genomes, transcriptomes and protein sets. It downloads lineage datasets at runtime unless you supply local data and select offline mode.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
