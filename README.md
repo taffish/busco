@@ -8,7 +8,7 @@ BUSCO is developed by the [BUSCO project](https://busco.ezlab.org/). [TAFFISH](h
 
 **TAFFISH Tool** · `busco` · `6.1.0-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/busco/6.1.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/busco/6.1.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/busco) and [GHCR](https://github.com/taffish/busco/pkgs/container/busco).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
