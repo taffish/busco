@@ -2,9 +2,14 @@
 
 BUSCO estimates the completeness of genomes, transcriptomes and protein sets using conserved single-copy orthologs.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+BUSCO is developed by the [BUSCO project](https://busco.ezlab.org/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `busco` · `6.1.0-r1` · [Upstream](https://busco.ezlab.org/) · [TAFFISH Hub](https://taffish.github.io/en/apps/busco/6.1.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `busco` · `6.1.0-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/busco/6.1.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/busco) and [GHCR](https://github.com/taffish/busco/pkgs/container/busco).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
